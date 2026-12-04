@@ -1,0 +1,9 @@
+{
+  "name": "clever - AI Interview Planner",
+  "short_name": "clever",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF6F2",
+  "theme_color": "#8B5E3C",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,516 @@
+// ── Page Shell ────────────────────────────────────────────────────────────────
+.interview-page {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--bg-page);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    padding: 2.5rem 2.5rem;
+}
+
+// ── 3-Column Layout ───────────────────────────────────────────────────────────
+.interview-layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr) 350px;
+    width: 100%;
+    max-width: 1520px;
+    min-height: min(950px, calc(100vh - 5rem));
+    margin: 0 auto;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: 1.5rem;
+    overflow: hidden;
+}
+
+// ── Left Nav ─────────────────────────────────────────────────────────────────
+.interview-nav {
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    border-right: 1px solid var(--border-strong);
+
+    .nav-content {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+    &__back {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        align-self: flex-start;
+        margin: 0 0 1.25rem 0.5rem;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        text-decoration: none;
+        padding: 0.25rem 0;
+
+        &:hover {
+            color: var(--primary);
+        }
+    }
+
+    &__label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin: 0 0 0.75rem 1rem;
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        width: 100%;
+        padding: 0.8rem 1rem;
+        background: transparent;
+        border: none;
+        border-radius: var(--radius-sm);
+        color: var(--text);
+        font-size: 1.05rem;
+        text-align: left;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease;
+
+        &:hover {
+            background: var(--bg-softer);
+        }
+
+        &--active {
+            background: var(--primary-soft);
+            color: var(--primary-ink);
+            font-weight: 500;
+
+            &:hover {
+                background: var(--primary-soft);
+            }
+        }
+    }
+
+    &__icon {
+        display: inline-flex;
+        color: inherit;
+    }
+
+    &__download {
+        width: 100%;
+        padding-block: 0.9rem;
+        font-size: 1.05rem;
+    }
+}
+
+// unused divider elements from the old layout stay harmless
+.interview-divider {
+    display: none;
+}
+
+// ── Center Content ────────────────────────────────────────────────────────────
+.interview-content {
+    padding: 2.25rem 2.5rem;
+    overflow-y: auto;
+    background: var(--bg-softer);
+}
+
+.content-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+
+    h2 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+    }
+
+    &__count {
+        white-space: nowrap;
+        font-size: 0.95rem;
+        padding: 0.2rem 0.8rem;
+        border-radius: 999px;
+        background: var(--bg-soft);
+        border: 1px solid var(--border-strong);
+        color: var(--text-muted);
+    }
+}
+
+// ── Question Cards ────────────────────────────────────────────────────────────
+.q-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.q-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.15s ease;
+
+    &:hover,
+    &--open {
+        border-color: #CDB0A1;
+    }
+
+    &__heading {
+        font: inherit;
+    }
+
+    &__header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        width: 100%;
+        padding: 1.4rem 1.5rem;
+        background: transparent;
+        border: none;
+        text-align: left;
+        cursor: pointer;
+        color: var(--text);
+    }
+
+    &__index {
+        flex-shrink: 0;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--primary-ink);
+        background: var(--primary-soft);
+        border: 1px solid #F1CDB4;
+        padding: 0.15rem 0.6rem;
+        border-radius: 0.4rem;
+    }
+
+    &__question {
+        flex: 1;
+        font-size: 1.08rem;
+        line-height: 1.5;
+    }
+
+    &__chevron {
+        flex-shrink: 0;
+        display: inline-flex;
+        color: var(--text-muted);
+        transition: transform 0.2s ease;
+    }
+
+    &--open &__chevron {
+        transform: rotate(180deg);
+    }
+
+    &__body {
+        padding: 0 1.5rem 1.5rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.1rem;
+        border-top: 1px solid var(--border);
+        padding-top: 1.25rem;
+    }
+
+    &__section {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+
+        p {
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+    }
+
+    &__tag {
+        align-self: flex-start;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 0.2rem 0.55rem;
+        border-radius: 0.35rem;
+
+        &--intention {
+            color: var(--mid-text);
+            background: var(--mid-bg);
+        }
+
+        &--answer {
+            color: var(--good-text);
+            background: var(--good-bg);
+        }
+    }
+}
+
+// ── Road Map ──────────────────────────────────────────────────────────────────
+.roadmap-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+}
+
+.roadmap-day {
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 1.4rem 1.5rem;
+
+    &__header {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        margin-bottom: 0.9rem;
+    }
+
+    &__badge {
+        flex-shrink: 0;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #fff;
+        background: var(--primary);
+        padding: 0.2rem 0.7rem;
+        border-radius: 999px;
+    }
+
+    &__focus {
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    &__tasks {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+
+        li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+    }
+
+    &__bullet {
+        flex-shrink: 0;
+        width: 7px;
+        height: 7px;
+        margin-top: 0.6rem;
+        border-radius: 50%;
+        background: var(--primary);
+    }
+}
+
+// ── Right Sidebar ─────────────────────────────────────────────────────────────
+.interview-sidebar {
+    padding: 2.25rem 1.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    border-left: 1px solid var(--border-strong);
+}
+
+.sidebar-divider {
+    height: 1px;
+    background: var(--border-strong);
+}
+
+.match-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.1rem;
+
+    &__label {
+        align-self: flex-start;
+        font-size: 0.9rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+    }
+
+    // progress ring drawn with one conic-gradient (no images, no JS animation)
+    &__ring {
+        --score: 0;
+        position: relative;
+        width: 136px;
+        height: 136px;
+        border-radius: 50%;
+        background: conic-gradient(var(--primary) calc(var(--score) * 1%), #F6E3D9 0);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border-radius: 50%;
+            background: var(--bg-card);
+        }
+
+        > * {
+            position: relative;
+        }
+    }
+
+    &__value {
+        font-size: 2.4rem;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--text);
+    }
+
+    &__pct {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+    }
+
+    &__sub {
+        font-size: 1rem;
+        color: var(--primary-ink);
+    }
+}
+
+.skill-gaps {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+
+    &__label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+    }
+
+    &__list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+}
+
+.skill-tag {
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.98rem;
+    line-height: 1.5;
+    border: 1px solid;
+
+    &--high {
+        background: var(--bad-bg);
+        border-color: var(--bad-border);
+        color: var(--bad-text);
+    }
+
+    &--medium {
+        background: var(--mid-bg);
+        border-color: var(--mid-border);
+        color: var(--mid-text);
+    }
+
+    &--low {
+        background: var(--bg-softer);
+        border-color: var(--border-strong);
+        color: var(--text);
+    }
+}
+
+// ── Responsive ────────────────────────────────────────────────────────────────
+@media (max-width: 1200px) {
+    .interview-layout {
+        grid-template-columns: 250px minmax(0, 1fr) 290px;
+    }
+
+    .interview-content {
+        padding: 2rem 1.75rem;
+    }
+}
+
+@media (max-width: 960px) {
+    .interview-page {
+        padding: 1rem;
+        align-items: flex-start;
+    }
+
+    .interview-layout {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .interview-nav {
+        border-right: none;
+        border-bottom: 1px solid var(--border-strong);
+        padding: 1.25rem;
+        gap: 1rem;
+
+        .nav-content {
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+
+        &__back {
+            width: 100%;
+            margin: 0 0 0.5rem;
+        }
+
+        &__label {
+            display: none;
+        }
+
+        &__item {
+            width: auto;
+            flex: 1 1 auto;
+            justify-content: center;
+            font-size: 0.95rem;
+        }
+    }
+
+    .interview-sidebar {
+        order: -1;
+        border-left: none;
+        border-bottom: 1px solid var(--border-strong);
+        padding: 1.5rem;
+    }
+
+    .interview-content {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .content-header h2 {
+        font-size: 1.25rem;
+    }
+}
+
+// ── Nav actions (download + logout) ──────────────────────────────────────────
+.interview-nav__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.interview-nav__logout {
+    width: 100%;
+    padding-block: 0.8rem;
+}
+
+@media (max-width: 960px) {
+    .interview-nav__actions {
+        flex-direction: row;
+
+        > * {
+            flex: 1;
+        }
+    }
+}

@@ -1,0 +1,8 @@
+# safety net for the whole repo
+node_modules
+.env
+.env.*
+!.env.example
+dist
+.cache
+*.log
